@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -12,7 +15,7 @@ export const patientsRouter = t.router({
       search: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, patients, eq, like, and, sql } = require('@v3/db')
+      const { getDb, patients, eq, like, and, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(patients.tenantId, ctx.tenantId!)]
 
@@ -33,7 +36,7 @@ export const patientsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number() }))
     .query(({ ctx, input }) => {
-      const { getDb, patients, eq, and } = require('@v3/db')
+      const { getDb, patients, eq, and } = _r('@v3/db')
       const db = getDb()
       const [patient] = db.select().from(patients)
         .where(and(eq(patients.id, input.id), eq(patients.tenantId, ctx.tenantId!)))
@@ -61,7 +64,7 @@ export const patientsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, patients, auditLogs } = require('@v3/db')
+      const { getDb, patients, auditLogs } = _r('@v3/db')
       const db = getDb()
       const patientId = generatePatientId(ctx.tenantId!)
       const [patient] = db.insert(patients).values({
@@ -112,7 +115,7 @@ export const patientsRouter = t.router({
       }),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, patients, visits, orders, orderTests, testMasters, auditLogs, eq } = require('@v3/db')
+      const { getDb, patients, visits, orders, orderTests, testMasters, auditLogs, eq } = _r('@v3/db')
       const db = getDb()
       const tenantId = ctx.tenantId!
 
@@ -208,7 +211,7 @@ export const patientsRouter = t.router({
       dateTo: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, orders, patients, eq, and, like, sql } = require('@v3/db')
+      const { getDb, orders, patients, eq, and, like, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(orders.tenantId, ctx.tenantId!)]
 
@@ -243,7 +246,7 @@ export const patientsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ sid: z.string() }))
     .query(({ ctx, input }) => {
-      const { getDb, orders, patients, visits, orderTests, eq, and } = require('@v3/db')
+      const { getDb, orders, patients, visits, orderTests, eq, and } = _r('@v3/db')
       const db = getDb()
 
       const [order] = db.select().from(orders)

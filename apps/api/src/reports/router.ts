@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -12,7 +15,7 @@ export const reportsRouter = t.router({
       search: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, reports, orders, patients, eq, and, like, sql, desc } = require('@v3/db')
+      const { getDb, reports, orders, patients, eq, and, like, sql, desc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(reports.tenantId, ctx.tenantId!)]
 
@@ -51,7 +54,7 @@ export const reportsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number().int().positive() }))
     .query(({ input }) => {
-      const { getDb, reports, orders, patients, visits, eq } = require('@v3/db')
+      const { getDb, reports, orders, patients, visits, eq } = _r('@v3/db')
       const db = getDb()
 
       const [report] = db.select().from(reports).where(
@@ -71,7 +74,7 @@ export const reportsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ sid: z.string() }))
     .query(({ input }) => {
-      const { getDb, reports, orders, patients, visits, eq } = require('@v3/db')
+      const { getDb, reports, orders, patients, visits, eq } = _r('@v3/db')
       const db = getDb()
 
       const [order] = db.select().from(orders).where(
@@ -98,7 +101,7 @@ export const reportsRouter = t.router({
       templateId: z.number().int().positive().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, reports, orders, orderTests, resultHeaders, eq, and, reportTemplates } = require('@v3/db')
+      const { getDb, reports, orders, orderTests, resultHeaders, eq, and, reportTemplates } = _r('@v3/db')
       const db = getDb()
 
       // Verify order exists
@@ -169,7 +172,7 @@ export const reportsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ reportId: z.number().int().positive() }))
     .query(({ ctx, input }) => {
-      const { getDb, reports, orders, patients, visits, orderTests, resultHeaders, resultParameters, eq, and, asc } = require('@v3/db')
+      const { getDb, reports, orders, patients, visits, orderTests, resultHeaders, resultParameters, eq, and, asc } = _r('@v3/db')
       const db = getDb()
 
       const [report] = db.select().from(reports).where(
@@ -230,7 +233,7 @@ export const reportsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, reports, reportSnapshots, orders, patients, visits, orderTests, resultHeaders, resultParameters, eq, and, asc } = require('@v3/db')
+      const { getDb, reports, reportSnapshots, orders, patients, visits, orderTests, resultHeaders, resultParameters, eq, and, asc } = _r('@v3/db')
       const db = getDb()
 
       const [report] = db.select().from(reports).where(
@@ -321,7 +324,7 @@ export const reportsRouter = t.router({
       recipient: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, reports, reportDispatches, eq } = require('@v3/db')
+      const { getDb, reports, reportDispatches, eq } = _r('@v3/db')
       const db = getDb()
 
       const [report] = db.select().from(reports).where(
@@ -364,7 +367,7 @@ export const reportsRouter = t.router({
       reason: z.string().min(1),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, reports, eq } = require('@v3/db')
+      const { getDb, reports, eq } = _r('@v3/db')
       const db = getDb()
 
       const [report] = db.select().from(reports).where(

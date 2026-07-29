@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -14,7 +17,7 @@ export const resultsRouter = t.router({
       search: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, resultHeaders, orderTests, orders, patients, eq, and, like, sql } = require('@v3/db')
+      const { getDb, resultHeaders, orderTests, orders, patients, eq, and, like, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(resultHeaders.tenantId, ctx.tenantId!)]
 
@@ -55,7 +58,7 @@ export const resultsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ orderTestId: z.number() }))
     .query(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultParameters, resultEvents, eq, and, asc } = require('@v3/db')
+      const { getDb, resultHeaders, resultParameters, resultEvents, eq, and, asc } = _r('@v3/db')
       const db = getDb()
 
       const [header] = db.select().from(resultHeaders)
@@ -85,7 +88,7 @@ export const resultsRouter = t.router({
     .use(requireTechnician)
     .input(z.object({ orderTestId: z.number().int().positive() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultParameters, resultEvents, orderTests, testParameters, units, eq, asc } = require('@v3/db')
+      const { getDb, resultHeaders, resultParameters, resultEvents, orderTests, testParameters, units, eq, asc } = _r('@v3/db')
       const db = getDb()
 
       const [orderTest] = db.select().from(orderTests).where(eq(orderTests.id, input.orderTestId)).all()
@@ -162,7 +165,7 @@ export const resultsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultParameters, resultEvents, orders, orderTests, patients, eq } = require('@v3/db')
+      const { getDb, resultHeaders, resultParameters, resultEvents, orders, orderTests, patients, eq } = _r('@v3/db')
       const db = getDb()
 
       const [header] = db.select().from(resultHeaders).where(eq(resultHeaders.id, input.resultHeaderId)).all()
@@ -221,7 +224,7 @@ export const resultsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultEvents, eq } = require('@v3/db')
+      const { getDb, resultHeaders, resultEvents, eq } = _r('@v3/db')
       const db = getDb()
 
       const [header] = db.select().from(resultHeaders).where(eq(resultHeaders.id, input.resultHeaderId)).all()
@@ -254,7 +257,7 @@ export const resultsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultEvents, orders, orderTests, eq } = require('@v3/db')
+      const { getDb, resultHeaders, resultEvents, orders, orderTests, eq } = _r('@v3/db')
       const db = getDb()
 
       const [header] = db.select().from(resultHeaders).where(eq(resultHeaders.id, input.resultHeaderId)).all()
@@ -307,7 +310,7 @@ export const resultsRouter = t.router({
       })),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, resultHeaders, resultParameters, resultEvents, orders, orderTests, patients, eq } = require('@v3/db')
+      const { getDb, resultHeaders, resultParameters, resultEvents, orders, orderTests, patients, eq } = _r('@v3/db')
       const db = getDb()
 
       const [header] = db.select().from(resultHeaders).where(eq(resultHeaders.id, input.resultHeaderId)).all()

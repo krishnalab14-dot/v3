@@ -13,9 +13,7 @@ const isProduction = process.env.NODE_ENV === 'production'
 
 const server = Fastify({
   maxParamLength: 5000,
-  logger: isProduction
-    ? { level: 'info' }
-    : { level: 'warn', transport: { target: 'pino-pretty' } },
+  logger: { level: isProduction ? 'info' : 'warn' },
 })
 
 // ─── Security Headers ─────────────────────────────────────────────────
@@ -58,8 +56,8 @@ server.get('/health', async () => {
   try {
     const { getDb, sql } = await import('@v3/db')
     const db = getDb()
-    const result = db.get(sql`SELECT 1 as check`) as { check: number } | undefined
-    dbHealth.status = result?.check === 1 ? 'ok' : 'error'
+    const result = db.get(sql`SELECT 1 as "val"`) as { val: number } | undefined
+    dbHealth.status = result?.val === 1 ? 'ok' : 'error'
   } catch {
     dbHealth.status = 'error'
   }

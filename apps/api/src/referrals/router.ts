@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -12,7 +15,7 @@ export const referralsRouter = t.router({
       type: z.enum(['HOSPITAL', 'DOCTOR', 'LAB', 'CORPORATE', 'INSURANCE']).optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, referralPartners, eq, like, and, sql } = require('@v3/db')
+      const { getDb, referralPartners, eq, like, and, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(referralPartners.tenantId, ctx.tenantId!)]
 
@@ -38,7 +41,7 @@ export const referralsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number() }))
     .query(({ ctx, input }) => {
-      const { getDb, referralPartners, and, eq } = require('@v3/db')
+      const { getDb, referralPartners, and, eq } = _r('@v3/db')
       const db = getDb()
       const [partner] = db
         .select()
@@ -74,7 +77,7 @@ export const referralsRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, referralPartners, auditLogs } = require('@v3/db')
+      const { getDb, referralPartners, auditLogs } = _r('@v3/db')
       const db = getDb()
       const [partner] = db.insert(referralPartners).values({
         tenantId: ctx.tenantId!,
@@ -121,7 +124,7 @@ export const referralsRouter = t.router({
       }),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, referralPartners, auditLogs, and, eq } = require('@v3/db')
+      const { getDb, referralPartners, auditLogs, and, eq } = _r('@v3/db')
       const db = getDb()
 
       const [before] = db.select().from(referralPartners)
@@ -152,7 +155,7 @@ export const referralsRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ id: z.number() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, referralPartners, auditLogs, and, eq } = require('@v3/db')
+      const { getDb, referralPartners, auditLogs, and, eq } = _r('@v3/db')
       const db = getDb()
 
       const [before] = db.select().from(referralPartners)
@@ -179,7 +182,7 @@ export const referralsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ partnerId: z.number() }))
     .query(({ input }) => {
-      const { getDb, referralContacts, eq, asc } = require('@v3/db')
+      const { getDb, referralContacts, eq, asc } = _r('@v3/db')
       const db = getDb()
       return db.select().from(referralContacts)
         .where(eq(referralContacts.partnerId, input.partnerId))
@@ -199,7 +202,7 @@ export const referralsRouter = t.router({
       isPrimary: z.boolean().default(false),
     }))
     .mutation(({ input }) => {
-      const { getDb, referralContacts } = require('@v3/db')
+      const { getDb, referralContacts } = _r('@v3/db')
       const db = getDb()
       const [contact] = db.insert(referralContacts).values(input).returning().all()
       return contact
@@ -209,7 +212,7 @@ export const referralsRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ id: z.number() }))
     .mutation(({ input }) => {
-      const { getDb, referralContacts, eq } = require('@v3/db')
+      const { getDb, referralContacts, eq } = _r('@v3/db')
       const db = getDb()
       db.delete(referralContacts).where(eq(referralContacts.id, input.id)).run()
       return { success: true }
@@ -220,7 +223,7 @@ export const referralsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ partnerId: z.number() }))
     .query(({ input }) => {
-      const { getDb, referralContracts, eq } = require('@v3/db')
+      const { getDb, referralContracts, eq } = _r('@v3/db')
       const db = getDb()
       return db.select().from(referralContracts)
         .where(eq(referralContracts.partnerId, input.partnerId))
@@ -239,7 +242,7 @@ export const referralsRouter = t.router({
       terms: z.string().optional(),
     }))
     .mutation(({ input }) => {
-      const { getDb, referralContracts } = require('@v3/db')
+      const { getDb, referralContracts } = _r('@v3/db')
       const db = getDb()
       const [contract] = db.insert(referralContracts).values(input).returning().all()
       return contract

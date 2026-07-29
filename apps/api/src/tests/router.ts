@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -8,7 +11,7 @@ export const testsRouter = t.router({
   listCategories: t.procedure
     .use(requireAuth)
     .query(({ ctx }) => {
-      const { getDb, testCategories, eq } = require('@v3/db')
+      const { getDb, testCategories, eq } = _r('@v3/db')
       const db = getDb()
       return db
         .select()
@@ -26,7 +29,7 @@ export const testsRouter = t.router({
       description: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, testCategories } = require('@v3/db')
+      const { getDb, testCategories } = _r('@v3/db')
       const db = getDb()
       const [cat] = db.insert(testCategories).values({
         tenantId: ctx.tenantId!,
@@ -41,7 +44,7 @@ export const testsRouter = t.router({
   listSampleTypes: t.procedure
     .use(requireAuth)
     .query(({ ctx }) => {
-      const { getDb, sampleTypes, eq } = require('@v3/db')
+      const { getDb, sampleTypes, eq } = _r('@v3/db')
       const db = getDb()
       return db.select().from(sampleTypes).where(eq(sampleTypes.tenantId, ctx.tenantId!)).all()
     }),
@@ -49,7 +52,7 @@ export const testsRouter = t.router({
   listUnits: t.procedure
     .use(requireAuth)
     .query(() => {
-      const { getDb, units } = require('@v3/db')
+      const { getDb, units } = _r('@v3/db')
       const db = getDb()
       return db.select().from(units).all()
     }),
@@ -57,7 +60,7 @@ export const testsRouter = t.router({
   listMethodologies: t.procedure
     .use(requireAuth)
     .query(() => {
-      const { getDb, testMethodologies } = require('@v3/db')
+      const { getDb, testMethodologies } = _r('@v3/db')
       const db = getDb()
       return db.select().from(testMethodologies).all()
     }),
@@ -71,7 +74,7 @@ export const testsRouter = t.router({
       isActive: z.boolean().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, testMasters, testCategories, eq, like, and, sql } = require('@v3/db')
+      const { getDb, testMasters, testCategories, eq, like, and, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(testMasters.tenantId, ctx.tenantId!)]
 
@@ -111,7 +114,7 @@ export const testsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number() }))
     .query(({ ctx, input }) => {
-      const { getDb, testMasters, eq, and } = require('@v3/db')
+      const { getDb, testMasters, eq, and } = _r('@v3/db')
       const db = getDb()
       const [master] = db
         .select()
@@ -136,7 +139,7 @@ export const testsRouter = t.router({
       description: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, testMasters, auditLogs } = require('@v3/db')
+      const { getDb, testMasters, auditLogs } = _r('@v3/db')
       const db = getDb()
       const [master] = db.insert(testMasters).values({
         tenantId: ctx.tenantId!,
@@ -173,7 +176,7 @@ export const testsRouter = t.router({
       }),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, testMasters, auditLogs, eq, and } = require('@v3/db')
+      const { getDb, testMasters, auditLogs, eq, and } = _r('@v3/db')
       const db = getDb()
 
       const [before] = db.select().from(testMasters)
@@ -203,7 +206,7 @@ export const testsRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ id: z.number() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, testMasters, auditLogs, eq, and } = require('@v3/db')
+      const { getDb, testMasters, auditLogs, eq, and } = _r('@v3/db')
       const db = getDb()
 
       const [before] = db.select().from(testMasters)
@@ -230,7 +233,7 @@ export const testsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ testMasterId: z.number() }))
     .query(({ input }) => {
-      const { getDb, testParameters, units, eq, asc } = require('@v3/db')
+      const { getDb, testParameters, units, eq, asc } = _r('@v3/db')
       const db = getDb()
       return db
         .select({
@@ -264,7 +267,7 @@ export const testsRouter = t.router({
       sortOrder: z.number().int().default(0),
     }))
     .mutation(({ input }) => {
-      const { getDb, testParameters } = require('@v3/db')
+      const { getDb, testParameters } = _r('@v3/db')
       const db = getDb()
       const [param] = db.insert(testParameters).values(input).returning().all()
       return param
@@ -274,7 +277,7 @@ export const testsRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ id: z.number() }))
     .mutation(({ input }) => {
-      const { getDb, testParameters, eq } = require('@v3/db')
+      const { getDb, testParameters, eq } = _r('@v3/db')
       const db = getDb()
       db.delete(testParameters).where(eq(testParameters.id, input.id)).run()
       return { success: true }
@@ -285,7 +288,7 @@ export const testsRouter = t.router({
     .use(requireAuth)
     .input(z.object({ parameterId: z.number() }))
     .query(({ input }) => {
-      const { getDb, referenceRanges, eq } = require('@v3/db')
+      const { getDb, referenceRanges, eq } = _r('@v3/db')
       const db = getDb()
       return db
         .select()
@@ -307,7 +310,7 @@ export const testsRouter = t.router({
       criticalHigh: z.string().optional(),
     }))
     .mutation(({ input }) => {
-      const { getDb, referenceRanges } = require('@v3/db')
+      const { getDb, referenceRanges } = _r('@v3/db')
       const db = getDb()
       const [range] = db.insert(referenceRanges).values(input).returning().all()
       return range
@@ -317,7 +320,7 @@ export const testsRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ id: z.number() }))
     .mutation(({ input }) => {
-      const { getDb, referenceRanges, eq } = require('@v3/db')
+      const { getDb, referenceRanges, eq } = _r('@v3/db')
       const db = getDb()
       db.delete(referenceRanges).where(eq(referenceRanges.id, input.id)).run()
       return { success: true }
