@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ─── Scan the UI package for class names ───────────────────────────────── */
+@source "../../packages/ui/src";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+@theme {
+  /* Brand Colors */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  /* Status Colors */
+  --color-status-pending: #f59e0b;
+  --color-status-collected: #3b82f6;
+  --color-status-received: #8b5cf6;
+  --color-status-accepted: #10b981;
+  --color-status-rejected: #ef4444;
+  --color-status-verified: #06b6d4;
+  --color-status-approved: #059669;
+  --color-status-amended: #f97316;
+
+  /* Lab Role Colors */
+  --color-role-super-admin: #7c3aed;
+  --color-role-tenant-admin: #4f46e5;
+  --color-role-lab-manager: #0891b2;
+  --color-role-pathologist: #059669;
+  --color-role-technician: #2563eb;
+  --color-role-phlebotomist: #7c3aed;
+  --color-role-receptionist: #ca8a04;
+  --color-role-viewer: #6b7280;
+
+  /* Clinical Priority Colors */
+  --color-priority-stat: #dc2626;
+  --color-priority-urgent: #f59e0b;
+  --color-priority-routine: #22c55e;
+
+  /* Surface / Background */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f9fafb;
+  --color-surface-tertiary: #f3f4f6;
+
+  /* Border */
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Utilities ───────────────────────────────────────────────────── */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
