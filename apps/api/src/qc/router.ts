@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -23,7 +26,7 @@ export const qcRouter = t.router({
     .use(requireAuth)
     .input(z.object({ isActive: z.boolean().optional() }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, qcMaterials, eq, and, asc } = require('@v3/db')
+      const { getDb, qcMaterials, eq, and, asc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(qcMaterials.tenantId, ctx.tenantId!)]
       if (input?.isActive !== undefined) conditions.push(eq(qcMaterials.isActive, input.isActive))
@@ -45,7 +48,7 @@ export const qcRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, qcMaterials } = require('@v3/db')
+      const { getDb, qcMaterials } = _r('@v3/db')
       const db = getDb()
       const [m] = db.insert(qcMaterials).values({ tenantId: ctx.tenantId!, ...input }).returning().all()
       return m
@@ -62,7 +65,7 @@ export const qcRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ input }) => {
-      const { getDb, qcMaterials, eq } = require('@v3/db')
+      const { getDb, qcMaterials, eq } = _r('@v3/db')
       const db = getDb()
       const { id, ...updates } = input
       db.update(qcMaterials).set({ ...updates, updatedAt: new Date().toISOString() }).where(eq(qcMaterials.id, id)).run()
@@ -78,7 +81,7 @@ export const qcRouter = t.router({
       limit: z.number().int().positive().default(50),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, qcRuns, qcMaterials, eq, and, desc } = require('@v3/db')
+      const { getDb, qcRuns, qcMaterials, eq, and, desc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(qcRuns.tenantId, ctx.tenantId!)]
       if (input?.materialId) conditions.push(eq(qcRuns.materialId, input.materialId))
@@ -106,7 +109,7 @@ export const qcRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number().int().positive() }))
     .query(({ input }) => {
-      const { getDb, qcRuns, qcResults, qcMaterials, qcFailures, eq, asc } = require('@v3/db')
+      const { getDb, qcRuns, qcResults, qcMaterials, qcFailures, eq, asc } = _r('@v3/db')
       const db = getDb()
       const [run] = db.select().from(qcRuns).where(eq(qcRuns.id, input.id)).all()
       if (!run) throw new TRPCError({ code: 'NOT_FOUND', message: 'QC run not found' })
@@ -129,7 +132,7 @@ export const qcRouter = t.router({
       })),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, qcMaterials, qcRuns, qcResults, qcFailures, eq } = require('@v3/db')
+      const { getDb, qcMaterials, qcRuns, qcResults, qcFailures, eq } = _r('@v3/db')
       const db = getDb()
 
       const [material] = db.select().from(qcMaterials).where(eq(qcMaterials.id, input.materialId)).all()
@@ -203,7 +206,7 @@ export const qcRouter = t.router({
       correctiveAction: z.string().min(1),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, qcFailures, eq } = require('@v3/db')
+      const { getDb, qcFailures, eq } = _r('@v3/db')
       const db = getDb()
       db.update(qcFailures).set({
         status: 'RESOLVED',
@@ -218,7 +221,7 @@ export const qcRouter = t.router({
   listRules: t.procedure
     .use(requireAuth)
     .query(({ ctx }) => {
-      const { getDb, qcRules, eq, asc } = require('@v3/db')
+      const { getDb, qcRules, eq, asc } = _r('@v3/db')
       const db = getDb()
       return db.select().from(qcRules).where(eq(qcRules.tenantId, ctx.tenantId!)).orderBy(asc(qcRules.name)).all()
     }),
@@ -228,7 +231,7 @@ export const qcRouter = t.router({
     .use(requireAuth)
     .input(z.object({ materialId: z.number().int().positive(), limit: z.number().int().positive().default(30) }))
     .query(({ ctx, input }) => {
-      const { getDb, qcRuns, qcResults, qcMaterials, eq, and, desc } = require('@v3/db')
+      const { getDb, qcRuns, qcResults, qcMaterials, eq, and, desc } = _r('@v3/db')
       const db = getDb()
 
       const [material] = db.select().from(qcMaterials).where(and(

@@ -1,5 +1,5 @@
 import { TRPCError } from '@trpc/server'
-import { t } from '../trpc/router'
+import { t } from '../trpc/instance'
 
 const ROLE_HIERARCHY: Record<string, number> = {
   SUPER_ADMIN: 100,

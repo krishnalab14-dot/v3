@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -12,7 +15,7 @@ export const samplesRouter = t.router({
       search: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, samples, orders, patients, sampleTypes, eq, and, like, sql } = require('@v3/db')
+      const { getDb, samples, orders, patients, sampleTypes, eq, and, like, sql } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(samples.tenantId, ctx.tenantId!)]
 
@@ -54,7 +57,7 @@ export const samplesRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number() }))
     .query(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, eq, and, asc } = require('@v3/db')
+      const { getDb, samples, sampleEvents, eq, and, asc } = _r('@v3/db')
       const db = getDb()
 
       const [sample] = db.select().from(samples)
@@ -77,7 +80,7 @@ export const samplesRouter = t.router({
       orderId: z.number().int().positive(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, orders, orderTests, eq } = require('@v3/db')
+      const { getDb, samples, orders, orderTests, eq } = _r('@v3/db')
       const db = getDb()
 
       const [order] = db.select().from(orders)
@@ -125,7 +128,7 @@ export const samplesRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, auditLogs, eq } = require('@v3/db')
+      const { getDb, samples, sampleEvents, auditLogs, eq } = _r('@v3/db')
       const db = getDb()
 
       const [sample] = db.select().from(samples).where(eq(samples.id, input.sampleId)).all()
@@ -172,7 +175,7 @@ export const samplesRouter = t.router({
     }))
     .mutation(async ({ ctx, input }) => {
       for (const sampleId of input.sampleIds) {
-        const { getDb, samples, eq } = require('@v3/db')
+        const { getDb, samples, eq } = _r('@v3/db')
         const db = getDb()
         const [sample] = db.select().from(samples).where(eq(samples.id, sampleId)).all()
         if (sample && sample.status === 'PENDING_COLLECTION') {
@@ -192,7 +195,7 @@ export const samplesRouter = t.router({
     .use(requireTechnician)
     .input(z.object({ sampleId: z.number().int().positive(), notes: z.string().optional() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, eq } = require('@v3/db')
+      const { getDb, samples, sampleEvents, eq } = _r('@v3/db')
       const db = getDb()
       const [sample] = db.select().from(samples).where(eq(samples.id, input.sampleId)).all()
       if (!sample) throw new TRPCError({ code: 'NOT_FOUND', message: 'Sample not found' })
@@ -221,7 +224,7 @@ export const samplesRouter = t.router({
     .use(requireTechnician)
     .input(z.object({ sampleId: z.number().int().positive(), notes: z.string().optional() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, orders, eq } = require('@v3/db')
+      const { getDb, samples, sampleEvents, orders, eq } = _r('@v3/db')
       const db = getDb()
       const [sample] = db.select().from(samples).where(eq(samples.id, input.sampleId)).all()
       if (!sample) throw new TRPCError({ code: 'NOT_FOUND', message: 'Sample not found' })
@@ -257,7 +260,7 @@ export const samplesRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, eq } = require('@v3/db')
+      const { getDb, samples, sampleEvents, eq } = _r('@v3/db')
       const db = getDb()
       const [sample] = db.select().from(samples).where(eq(samples.id, input.sampleId)).all()
       if (!sample) throw new TRPCError({ code: 'NOT_FOUND', message: 'Sample not found' })
@@ -284,7 +287,7 @@ export const samplesRouter = t.router({
     .use(requireLabManager)
     .input(z.object({ sampleId: z.number().int().positive(), notes: z.string().optional() }))
     .mutation(({ ctx, input }) => {
-      const { getDb, samples, sampleEvents, eq } = require('@v3/db')
+      const { getDb, samples, sampleEvents, eq } = _r('@v3/db')
       const db = getDb()
       const [sample] = db.select().from(samples).where(eq(samples.id, input.sampleId)).all()
       if (!sample) throw new TRPCError({ code: 'NOT_FOUND', message: 'Sample not found' })

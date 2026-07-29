@@ -1,5 +1,3 @@
-import { initTRPC } from '@trpc/server'
-import type { Context } from './context'
 import { authRouter } from '../auth/router'
 import { testsRouter } from '../tests/router'
 import { referralsRouter } from '../referrals/router'
@@ -10,8 +8,9 @@ import { reportsRouter } from '../reports/router'
 import { billingRouter } from '../billing/router'
 import { inventoryRouter } from '../inventory/router'
 import { qcRouter } from '../qc/router'
+import { t } from './instance'
 
-export const t = initTRPC.context<Context>().create()
+export { t }
 
 export const appRouter = t.router({
   health: t.procedure.query(() => {

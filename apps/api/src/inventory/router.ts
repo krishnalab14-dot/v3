@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -13,7 +16,7 @@ export const inventoryRouter = t.router({
       lowStock: z.boolean().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, inventoryItems, eq, and, like, sql, asc } = require('@v3/db')
+      const { getDb, inventoryItems, eq, and, like, sql, asc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(inventoryItems.tenantId, ctx.tenantId!)]
 
@@ -43,7 +46,7 @@ export const inventoryRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, inventoryItems } = require('@v3/db')
+      const { getDb, inventoryItems } = _r('@v3/db')
       const db = getDb()
       const [item] = db.insert(inventoryItems).values({ tenantId: ctx.tenantId!, ...input }).returning().all()
       return item
@@ -63,7 +66,7 @@ export const inventoryRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ input }) => {
-      const { getDb, inventoryItems, eq } = require('@v3/db')
+      const { getDb, inventoryItems, eq } = _r('@v3/db')
       const db = getDb()
       const { id, ...updates } = input
       db.update(inventoryItems).set({ ...updates, updatedAt: new Date().toISOString() }).where(eq(inventoryItems.id, id)).run()
@@ -75,7 +78,7 @@ export const inventoryRouter = t.router({
     .use(requireAuth)
     .input(z.object({ itemId: z.number().int().positive() }))
     .query(({ input }) => {
-      const { getDb, inventoryBatches, eq, desc } = require('@v3/db')
+      const { getDb, inventoryBatches, eq, desc } = _r('@v3/db')
       const db = getDb()
       return db.select().from(inventoryBatches)
         .where(eq(inventoryBatches.itemId, input.itemId))
@@ -91,7 +94,7 @@ export const inventoryRouter = t.router({
       limit: z.number().int().positive().default(50),
     }))
     .query(({ ctx, input }) => {
-      const { getDb, stockMovements, eq, desc } = require('@v3/db')
+      const { getDb, stockMovements, eq, desc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(stockMovements.tenantId, ctx.tenantId!)]
       if (input.itemId) conditions.push(eq(stockMovements.itemId, input.itemId))
@@ -108,7 +111,7 @@ export const inventoryRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, inventoryItems, inventoryBatches, stockMovements, eq } = require('@v3/db')
+      const { getDb, inventoryItems, inventoryBatches, stockMovements, eq } = _r('@v3/db')
       const db = getDb()
 
       const [item] = db.select().from(inventoryItems).where(eq(inventoryItems.id, input.itemId)).all()
@@ -160,7 +163,7 @@ export const inventoryRouter = t.router({
   listVendors: t.procedure
     .use(requireAuth)
     .query(({ ctx }) => {
-      const { getDb, vendors, eq, asc } = require('@v3/db')
+      const { getDb, vendors, eq, asc } = _r('@v3/db')
       const db = getDb()
       return db.select().from(vendors).where(eq(vendors.tenantId, ctx.tenantId!)).orderBy(asc(vendors.name)).all()
     }),
@@ -178,7 +181,7 @@ export const inventoryRouter = t.router({
       paymentTerms: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, vendors } = require('@v3/db')
+      const { getDb, vendors } = _r('@v3/db')
       const db = getDb()
       const [v] = db.insert(vendors).values({ tenantId: ctx.tenantId!, ...input }).returning().all()
       return v
@@ -189,7 +192,7 @@ export const inventoryRouter = t.router({
     .use(requireAuth)
     .input(z.object({ status: z.string().optional() }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, purchaseOrders, vendors, eq, desc, and } = require('@v3/db')
+      const { getDb, purchaseOrders, vendors, eq, desc, and } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(purchaseOrders.tenantId, ctx.tenantId!)]
       if (input?.status) conditions.push(eq(purchaseOrders.status, input.status))
@@ -221,7 +224,7 @@ export const inventoryRouter = t.router({
       })),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, purchaseOrders, purchaseOrderItems, eq } = require('@v3/db')
+      const { getDb, purchaseOrders, purchaseOrderItems, eq } = _r('@v3/db')
       const db = getDb()
       const allPOs = db.select().from(purchaseOrders).where(eq(purchaseOrders.tenantId, ctx.tenantId!)).all()
       const seq = String(allPOs.length + 1).padStart(6, '0')
