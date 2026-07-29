@@ -1,3 +1,6 @@
+import { createRequire } from 'module';
+const _r = createRequire(import.meta.url);
+
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 import { t } from '../trpc/router'
@@ -12,7 +15,7 @@ export const billingRouter = t.router({
       search: z.string().optional(),
     }).optional())
     .query(({ ctx, input }) => {
-      const { getDb, invoices, orders, patients, eq, and, like, sql, desc } = require('@v3/db')
+      const { getDb, invoices, orders, patients, eq, and, like, sql, desc } = _r('@v3/db')
       const db = getDb()
       const conditions = [eq(invoices.tenantId, ctx.tenantId!)]
 
@@ -52,7 +55,7 @@ export const billingRouter = t.router({
     .use(requireAuth)
     .input(z.object({ id: z.number().int().positive() }))
     .query(({ input }) => {
-      const { getDb, invoices, invoiceItems, payments, refunds, orders, patients, eq, asc, desc } = require('@v3/db')
+      const { getDb, invoices, invoiceItems, payments, refunds, orders, patients, eq, asc, desc } = _r('@v3/db')
       const db = getDb()
 
       const [invoice] = db.select().from(invoices).where(
@@ -89,7 +92,7 @@ export const billingRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, invoices, invoiceItems, orders, orderTests, discounts, eq, and } = require('@v3/db')
+      const { getDb, invoices, invoiceItems, orders, orderTests, discounts, eq, and } = _r('@v3/db')
       const db = getDb()
 
       // Verify order exists
@@ -181,7 +184,7 @@ export const billingRouter = t.router({
       notes: z.string().optional(),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, invoices, payments, eq } = require('@v3/db')
+      const { getDb, invoices, payments, eq } = _r('@v3/db')
       const db = getDb()
 
       const [invoice] = db.select().from(invoices).where(eq(invoices.id, input.invoiceId)).all()
@@ -226,7 +229,7 @@ export const billingRouter = t.router({
       }).where(eq(invoices.id, input.invoiceId)).run()
 
       // Update order payment status
-      const { orders, eq: eq2 } = require('@v3/db')
+      const { orders, eq: eq2 } = _r('@v3/db')
       db.update(orders).set({
         paymentStatus: newStatus === 'PAID' ? 'PAID' : 'PARTIAL',
       }).where(eq2(orders.id, invoice.orderId)).run()
@@ -244,7 +247,7 @@ export const billingRouter = t.router({
       refundMode: z.enum(['CASH', 'CARD', 'UPI', 'BANK_TRANSFER', 'ADJUSTMENT']),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, invoices, refunds, payments, orders, eq, desc } = require('@v3/db')
+      const { getDb, invoices, refunds, payments, orders, eq, desc } = _r('@v3/db')
       const db = getDb()
 
       const [invoice] = db.select().from(invoices).where(eq(invoices.id, input.invoiceId)).all()
@@ -302,7 +305,7 @@ export const billingRouter = t.router({
   listDiscounts: t.procedure
     .use(requireAuth)
     .query(({ ctx }) => {
-      const { getDb, discounts, eq } = require('@v3/db')
+      const { getDb, discounts, eq } = _r('@v3/db')
       const db = getDb()
       return db.select().from(discounts).where(
         eq(discounts.tenantId, ctx.tenantId!)
@@ -323,7 +326,7 @@ export const billingRouter = t.router({
       requiresApproval: z.boolean().default(false),
     }))
     .mutation(({ ctx, input }) => {
-      const { getDb, discounts, eq } = require('@v3/db')
+      const { getDb, discounts, eq } = _r('@v3/db')
       const db = getDb()
 
       // Check for duplicate code
